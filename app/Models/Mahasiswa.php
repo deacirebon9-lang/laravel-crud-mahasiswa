@@ -3,13 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Mahasiswa extends Model
 {
-    protected $table = 'mahasiswas';
-    protected $primaryKey = 'nim';
-    public $incrementing = false;
-    protected $keyType = 'string';
+    // Kolom yang boleh diisi
+    protected $fillable = ['nim', 'nama', 'jurusan', 'matakuliah_id'];
 
-    protected $fillable = ['nim', 'nama', 'kelas', 'matakuliah'];
+    // Relasi ke Matakuliah
+    public function matakuliah(): BelongsTo
+    {
+        return $this->belongsTo(Matakuliah::class);
+    }
 }
